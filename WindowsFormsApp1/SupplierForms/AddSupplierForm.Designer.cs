@@ -204,6 +204,7 @@
             this.Name = "AddSupplierForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Добавление поставщика";
+            this.Load += new System.EventHandler(this.AddSupplierForm_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 
