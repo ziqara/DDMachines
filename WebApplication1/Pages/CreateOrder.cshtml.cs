@@ -32,8 +32,11 @@ namespace ClientWebApp.Pages
         public ConfigurationDto? SelectedConfiguration { get; set; }
         public string? ErrorMessage { get; set; }
 
+        // Стоимость курьерской доставки
+        public const decimal CourierDeliveryCost = 500;
+
         // Свойство для расчета итоговой суммы с доставкой
-        public decimal TotalWithDelivery => OrderInput.TotalPrice + (OrderInput.DeliveryMethod == DeliveryMethod.Courier ? 500 : 0);
+        public decimal TotalWithDelivery => OrderInput.TotalPrice + (OrderInput.DeliveryMethod == DeliveryMethod.Courier ? CourierDeliveryCost : 0);
         public string? UserProfileAddress { get; set; }
 
         public IActionResult OnGet(int configId)
@@ -55,14 +58,10 @@ namespace ClientWebApp.Pages
             }
 
             // Проверяем статус конфигурации (только для пользовательских сборок)
-            if (!SelectedConfiguration.Configuration.IsPreset) // Если это не предустановленная сборка
+            if (!IsOrderable(SelectedConfiguration))
             {
-                if (SelectedConfiguration.Configuration.Status != "validated" &&
-                    SelectedConfiguration.Configuration.Status != "in_cart")
-                {
-                    ErrorMessage = "Данная конфигурация недоступна для заказа.";
-                    return Page();
-                }
+                ErrorMessage = "Данная конфигурация недоступна для заказа.";
+                return Page();
             }
 
             // Загружаем адрес пользователя
@@ -100,6 +99,16 @@ namespace ClientWebApp.Pages
                 LoadSelectedConfiguration(userEmail, OrderInput.ConfigId);
                 return Page();
             }
+
+            // Конфигурацию и цену берём из БД, а не из полей формы:
+            // скрытые поля ConfigId и TotalPrice можно подменить в браузере
+            SelectedConfiguration = LoadConfigurationById(OrderInput.ConfigId, userEmail);
+            if (SelectedConfiguration == null || !IsOrderable(SelectedConfiguration))
+            {
+                ErrorMessage = "Данная конфигурация недоступна для заказа.";
+                return Page();
+            }
+            OrderInput.TotalPrice = SelectedConfiguration.Configuration.TotalPrice;
 
             try
             {
@@ -145,6 +154,16 @@ namespace ClientWebApp.Pages
             var presetConfig = presetConfigs.FirstOrDefault(c => c.Configuration.ConfigId == configId);
 
             return presetConfig;
+        }
+
+        // Готовую сборку можно заказать всегда, свою — только проверенную или из корзины
+        private static bool IsOrderable(ConfigurationDto config)
+        {
+            if (config.Configuration.IsPreset)
+                return true;
+
+            return config.Configuration.Status == "validated" ||
+                   config.Configuration.Status == "in_cart";
         }
 
         private void LoadSelectedConfiguration(string userEmail, int configId)

@@ -196,5 +196,62 @@ namespace DDMTests
             Assert.IsNotNull(firstConfigDto.Components); // Проверка, что список компонентов не null
             Assert.AreEqual(0, firstConfigDto.Components.Count); // Проверка, что количество компонентов = 0
         }
+
+        private const string DeleteErrorMessage = "Невозможно удалить: конфигурация не найдена или не принадлежит вам";
+
+        [TestMethod]
+        public void TestDeleteUserConfiguration_OwnConfiguration_ReturnsEmptyString()
+        {
+            Mock<IConfigurationRepository> mockRepository = new Mock<IConfigurationRepository>();
+            mockRepository
+                .Setup(repo => repo.DeleteConfigurationByIdAndUser("user@example.com", 5))
+                .Returns(true);
+            ConfigurationService service = new ConfigurationService(mockRepository.Object);
+
+            string result = service.DeleteUserConfiguration("user@example.com", 5);
+
+            Assert.AreEqual(string.Empty, result);
+            mockRepository.Verify(repo => repo.DeleteConfigurationByIdAndUser("user@example.com", 5), Times.Once);
+        }
+
+        [TestMethod]
+        public void TestDeleteUserConfiguration_OtherUsersConfiguration_ReturnsError()
+        {
+            Mock<IConfigurationRepository> mockRepository = new Mock<IConfigurationRepository>();
+            mockRepository
+                .Setup(repo => repo.DeleteConfigurationByIdAndUser("another@example.com", 10))
+                .Returns(false);
+            ConfigurationService service = new ConfigurationService(mockRepository.Object);
+
+            string result = service.DeleteUserConfiguration("another@example.com", 10);
+
+            Assert.AreEqual(DeleteErrorMessage, result);
+            mockRepository.Verify(repo => repo.DeleteConfigurationByIdAndUser("another@example.com", 10), Times.Once);
+        }
+
+        [TestMethod]
+        public void TestDeleteUserConfiguration_NonExistentConfiguration_ReturnsError()
+        {
+            Mock<IConfigurationRepository> mockRepository = new Mock<IConfigurationRepository>();
+            mockRepository
+                .Setup(repo => repo.DeleteConfigurationByIdAndUser("user@example.com", 999))
+                .Returns(false);
+            ConfigurationService service = new ConfigurationService(mockRepository.Object);
+
+            string result = service.DeleteUserConfiguration("user@example.com", 999);
+
+            Assert.AreEqual(DeleteErrorMessage, result);
+            mockRepository.Verify(repo => repo.DeleteConfigurationByIdAndUser("user@example.com", 999), Times.Once);
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentException))]
+        public void TestDeleteUserConfiguration_EmptyEmail_ThrowsArgumentException()
+        {
+            Mock<IConfigurationRepository> mockRepository = new Mock<IConfigurationRepository>();
+            ConfigurationService service = new ConfigurationService(mockRepository.Object);
+
+            service.DeleteUserConfiguration("", 5);
+        }
     }
 }

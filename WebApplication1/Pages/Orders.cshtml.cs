@@ -1,4 +1,4 @@
-// Pages/Orders.cshtml.cs
+п»ї// Pages/Orders.cshtml.cs
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.AspNetCore.Mvc;
@@ -29,28 +29,28 @@ namespace ClientWebApp.Pages
 
         public IActionResult OnGet()
         {
-            // Проверяем авторизацию пользователя
+            // РџСЂРѕРІРµСЂСЏРµРј Р°РІС‚РѕСЂРёР·Р°С†РёСЋ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ
             if (!_sessionManager.IsUserAuthenticated())
             {
                 return RedirectToPage("/Login");
             }
 
-            // Получаем email авторизованного пользователя
+            // РџРѕР»СѓС‡Р°РµРј email Р°РІС‚РѕСЂРёР·РѕРІР°РЅРЅРѕРіРѕ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ
             var userEmail = _sessionManager.GetUserEmailFromSession();
 
-            // Получаем заказы пользователя
+            // РџРѕР»СѓС‡Р°РµРј Р·Р°РєР°Р·С‹ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ
             var orders = _orderService.GetOrdersByUserEmail(userEmail);
 
-            // Получаем все конфигурации пользователя
+            // РџРѕР»СѓС‡Р°РµРј РІСЃРµ РєРѕРЅС„РёРіСѓСЂР°С†РёРё РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ
             var userConfigurations = _configurationService.GetUserConfigurations(userEmail);
 
-            // Получаем все предустановленные конфигурации
+            // РџРѕР»СѓС‡Р°РµРј РІСЃРµ РїСЂРµРґСѓСЃС‚Р°РЅРѕРІР»РµРЅРЅС‹Рµ РєРѕРЅС„РёРіСѓСЂР°С†РёРё
             var presetConfigurations = _configurationService.GetPresetConfigurations();
 
-            // Создаем общий словарь для быстрого поиска конфигурации по ID
+            // РЎРѕР·РґР°РµРј РѕР±С‰РёР№ СЃР»РѕРІР°СЂСЊ РґР»СЏ Р±С‹СЃС‚СЂРѕРіРѕ РїРѕРёСЃРєР° РєРѕРЅС„РёРіСѓСЂР°С†РёРё РїРѕ ID
             var allConfigurations = new Dictionary<int, ConfigurationDto>();
 
-            // Добавляем пользовательские конфигурации
+            // Р”РѕР±Р°РІР»СЏРµРј РїРѕР»СЊР·РѕРІР°С‚РµР»СЊСЃРєРёРµ РєРѕРЅС„РёРіСѓСЂР°С†РёРё
             foreach (var config in userConfigurations)
             {
                 if (!allConfigurations.ContainsKey(config.Configuration.ConfigId))
@@ -59,7 +59,7 @@ namespace ClientWebApp.Pages
                 }
             }
 
-            // Добавляем предустановленные конфигурации
+            // Р”РѕР±Р°РІР»СЏРµРј РїСЂРµРґСѓСЃС‚Р°РЅРѕРІР»РµРЅРЅС‹Рµ РєРѕРЅС„РёРіСѓСЂР°С†РёРё
             foreach (var config in presetConfigurations)
             {
                 if (!allConfigurations.ContainsKey(config.Configuration.ConfigId))
@@ -68,7 +68,7 @@ namespace ClientWebApp.Pages
                 }
             }
 
-            // Формируем ViewModel с названиями и деталями конфигураций
+            // Р¤РѕСЂРјРёСЂСѓРµРј ViewModel СЃ РЅР°Р·РІР°РЅРёСЏРјРё Рё РґРµС‚Р°Р»СЏРјРё РєРѕРЅС„РёРіСѓСЂР°С†РёР№
             UserOrders = orders.Select(order => new OrderViewModel
             {
                 Order = order,
@@ -86,7 +86,7 @@ namespace ClientWebApp.Pages
         public Order Order { get; set; }
         public ConfigurationDto Configuration { get; set; }
 
-        public string ConfigName => Configuration?.Configuration?.ConfigName ?? $"Конфигурация #{Order.ConfigId}";
+        public string ConfigName => Configuration?.Configuration?.ConfigName ?? $"РљРѕРЅС„РёРіСѓСЂР°С†РёСЏ #{Order.ConfigId}";
         public bool HasConfiguration => Configuration != null;
     }
 }

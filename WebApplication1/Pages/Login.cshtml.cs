@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+п»їusing Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using DDMLib;
 using System.ComponentModel.DataAnnotations;
@@ -17,12 +17,12 @@ namespace ClientWebApp.Pages
         }
 
         [BindProperty]
-        [Required(ErrorMessage = "Введите email")]
-        [EmailAddress(ErrorMessage = "Некорректный email")]
+        [Required(ErrorMessage = "Р’РІРµРґРёС‚Рµ email")]
+        [EmailAddress(ErrorMessage = "РќРµРєРѕСЂСЂРµРєС‚РЅС‹Р№ email")]
         public string Email { get; set; }
 
         [BindProperty]
-        [Required(ErrorMessage = "Введите пароль")]
+        [Required(ErrorMessage = "Р’РІРµРґРёС‚Рµ РїР°СЂРѕР»СЊ")]
         [DataType(DataType.Password)]
         public string Password { get; set; }
 

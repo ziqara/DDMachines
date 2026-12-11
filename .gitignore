@@ -361,3 +361,5 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Лог ошибок, который пишет ErrorLogger во время работы
+errors.log

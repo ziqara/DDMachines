@@ -311,7 +311,7 @@ namespace DDMLib.Configuration
                                 }
                             }
                         }
-                        catch (MySqlException ex)
+                        catch (MySqlException)
                         {
                             transaction.Rollback(); // Откатываем транзакцию при любой ошибке
                             throw; // Пробрасываем исключение выше

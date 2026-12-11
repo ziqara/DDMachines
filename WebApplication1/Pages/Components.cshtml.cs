@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+п»їusing Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Collections.Generic;
 using System.Linq;
@@ -29,7 +29,7 @@ namespace WebApplication1.Pages
         {
             try
             {
-                // Загружаем выбранные компоненты из параметра
+                // Р—Р°РіСЂСѓР¶Р°РµРј РІС‹Р±СЂР°РЅРЅС‹Рµ РєРѕРјРїРѕРЅРµРЅС‚С‹ РёР· РїР°СЂР°РјРµС‚СЂР°
                 string componentsJson = Request.Query["components"].FirstOrDefault();
                 ErrorLogger.LogError("OnGet ComponentsModel", $"componentsJson: {componentsJson ?? "null"}");
 
@@ -54,11 +54,11 @@ namespace WebApplication1.Pages
                     }
                 }
 
-                // Получаем все компоненты категории
+                // РџРѕР»СѓС‡Р°РµРј РІСЃРµ РєРѕРјРїРѕРЅРµРЅС‚С‹ РєР°С‚РµРіРѕСЂРёРё
                 var allComponents = _componentService.GetComponentsByCategory(category);
                 ErrorLogger.LogError("OnGet ComponentsModel", $"allComponents count: {allComponents.Count}");
 
-                // Фильтруем компоненты по совместимости
+                // Р¤РёР»СЊС‚СЂСѓРµРј РєРѕРјРїРѕРЅРµРЅС‚С‹ РїРѕ СЃРѕРІРјРµСЃС‚РёРјРѕСЃС‚Рё
                 if (SelectedComponents != null && SelectedComponents.Any())
                 {
                     Components = _compatibilityChecker.FilterCompatibleComponents(category, allComponents, SelectedComponents);

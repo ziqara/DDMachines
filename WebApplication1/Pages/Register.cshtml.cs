@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+п»їusing Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using DDMLib;
 using System.ComponentModel.DataAnnotations;
@@ -20,15 +20,15 @@ namespace WebApplication1.Pages
         public UserValidation NewUser { get; set; }
 
         [BindProperty]
-        [Required(ErrorMessage = "Пароль обязателен")]
+        [Required(ErrorMessage = "РџР°СЂРѕР»СЊ РѕР±СЏР·Р°С‚РµР»РµРЅ")]
         [DataType(DataType.Password)]
-        [StringLength(20, MinimumLength = 6, ErrorMessage = "Пароль должен быть от 6 до 20 символов")]
+        [StringLength(20, MinimumLength = 6, ErrorMessage = "РџР°СЂРѕР»СЊ РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ РѕС‚ 6 РґРѕ 20 СЃРёРјРІРѕР»РѕРІ")]
         public string Password { get; set; }
 
         [BindProperty]
-        [Required(ErrorMessage = "Подтверждение пароля обязательно")]
+        [Required(ErrorMessage = "РџРѕРґС‚РІРµСЂР¶РґРµРЅРёРµ РїР°СЂРѕР»СЏ РѕР±СЏР·Р°С‚РµР»СЊРЅРѕ")]
         [DataType(DataType.Password)]
-        [Compare("Password", ErrorMessage = "Пароли не совпадают")]
+        [Compare("Password", ErrorMessage = "РџР°СЂРѕР»Рё РЅРµ СЃРѕРІРїР°РґР°СЋС‚")]
         public string ConfirmPassword { get; set; }
 
         public string Message { get; set; }
@@ -74,7 +74,7 @@ namespace WebApplication1.Pages
                 ConfirmPassword
             );
 
-            if (result == "Аккаунт успешно создан!")
+            if (result == "РђРєРєР°СѓРЅС‚ СѓСЃРїРµС€РЅРѕ СЃРѕР·РґР°РЅ!")
             {
                 Message = result;
                 NewUser = new UserValidation();
@@ -84,7 +84,7 @@ namespace WebApplication1.Pages
                 return Page();
             }
 
-            if (result == "Email уже зарегистрирован")
+            if (result == "Email СѓР¶Рµ Р·Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°РЅ")
             {
                 ModelState.AddModelError("NewUser.Email", result);
             }

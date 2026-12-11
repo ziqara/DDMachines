@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+п»їusing Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using DDMLib;
 using DDMLib.Configuration;
@@ -27,43 +27,43 @@ namespace WebApplication1.Pages
         public string PasswordMessage { get; set; }
         public List<ConfigurationDto> UserConfigurations { get; set; } = new List<ConfigurationDto>();
 
-        // --- Новые свойства для аватара ---
+        // --- РќРѕРІС‹Рµ СЃРІРѕР№СЃС‚РІР° РґР»СЏ Р°РІР°С‚Р°СЂР° ---
         [BindProperty]
         public IFormFile? AvatarFile { get; set; }
 
         public string? AvatarBase64 { get; set; }
-        public string? AvatarMimeType { get; set; } // Добавлено для определения MIME типа
+        public string? AvatarMimeType { get; set; } // Р”РѕР±Р°РІР»РµРЅРѕ РґР»СЏ РѕРїСЂРµРґРµР»РµРЅРёСЏ MIME С‚РёРїР°
         // -------------------------------------
 
         [BindProperty]
-        [Required(ErrorMessage = "ФИО обязательно", AllowEmptyStrings = false)]
-        [StringLength(255, ErrorMessage = "ФИО не должно превышать 255 символов")]
+        [Required(ErrorMessage = "Р¤РРћ РѕР±СЏР·Р°С‚РµР»СЊРЅРѕ", AllowEmptyStrings = false)]
+        [StringLength(255, ErrorMessage = "Р¤РРћ РЅРµ РґРѕР»Р¶РЅРѕ РїСЂРµРІС‹С€Р°С‚СЊ 255 СЃРёРјРІРѕР»РѕРІ")]
         public string FullName { get; set; }
 
         [BindProperty]
-        [StringLength(11, ErrorMessage = "Телефон не должен превышать 11 символов")]
-        [RegularExpression(@"^(\d{11,11})$", ErrorMessage = "Телефон должен содержать только цифры и иметь 11 символов.")]
+        [StringLength(11, ErrorMessage = "РўРµР»РµС„РѕРЅ РЅРµ РґРѕР»Р¶РµРЅ РїСЂРµРІС‹С€Р°С‚СЊ 11 СЃРёРјРІРѕР»РѕРІ")]
+        [RegularExpression(@"^(\d{11,11})$", ErrorMessage = "РўРµР»РµС„РѕРЅ РґРѕР»Р¶РµРЅ СЃРѕРґРµСЂР¶Р°С‚СЊ С‚РѕР»СЊРєРѕ С†РёС„СЂС‹ Рё РёРјРµС‚СЊ 11 СЃРёРјРІРѕР»РѕРІ.")]
         public string? Phone { get; set; }
 
         [BindProperty]
-        [StringLength(500, ErrorMessage = "Адрес не должен превышать 500 символов")]
+        [StringLength(500, ErrorMessage = "РђРґСЂРµСЃ РЅРµ РґРѕР»Р¶РµРЅ РїСЂРµРІС‹С€Р°С‚СЊ 500 СЃРёРјРІРѕР»РѕРІ")]
         public string? Address { get; set; }
 
         [BindProperty]
-        [Required(ErrorMessage = "Введите текущий пароль")]
+        [Required(ErrorMessage = "Р’РІРµРґРёС‚Рµ С‚РµРєСѓС‰РёР№ РїР°СЂРѕР»СЊ")]
         [DataType(DataType.Password)]
         public string CurrentPassword { get; set; }
 
         [BindProperty]
-        [Required(ErrorMessage = "Введите новый пароль")]
+        [Required(ErrorMessage = "Р’РІРµРґРёС‚Рµ РЅРѕРІС‹Р№ РїР°СЂРѕР»СЊ")]
         [DataType(DataType.Password)]
-        [StringLength(20, MinimumLength = 6, ErrorMessage = "Пароль должен быть от 6 до 20 символов")]
+        [StringLength(20, MinimumLength = 6, ErrorMessage = "РџР°СЂРѕР»СЊ РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ РѕС‚ 6 РґРѕ 20 СЃРёРјРІРѕР»РѕРІ")]
         public string NewPassword { get; set; }
 
         [BindProperty]
-        [Required(ErrorMessage = "Подтвердите новый пароль")]
+        [Required(ErrorMessage = "РџРѕРґС‚РІРµСЂРґРёС‚Рµ РЅРѕРІС‹Р№ РїР°СЂРѕР»СЊ")]
         [DataType(DataType.Password)]
-        [Compare("NewPassword", ErrorMessage = "Пароли не совпадают")]
+        [Compare("NewPassword", ErrorMessage = "РџР°СЂРѕР»Рё РЅРµ СЃРѕРІРїР°РґР°СЋС‚")]
         public string ConfirmPassword { get; set; }
 
         public void OnGet()
@@ -110,12 +110,12 @@ namespace WebApplication1.Pages
                 return RedirectToPage("/Login");
             }
 
-            // Удаляем проверки пароля из модели состояния при обновлении профиля
+            // РЈРґР°Р»СЏРµРј РїСЂРѕРІРµСЂРєРё РїР°СЂРѕР»СЏ РёР· РјРѕРґРµР»Рё СЃРѕСЃС‚РѕСЏРЅРёСЏ РїСЂРё РѕР±РЅРѕРІР»РµРЅРёРё РїСЂРѕС„РёР»СЏ
             ModelState.Remove(nameof(CurrentPassword));
             ModelState.Remove(nameof(NewPassword));
             ModelState.Remove(nameof(ConfirmPassword));
 
-            // Удаляем проверки телефон/адрес, если они пустые
+            // РЈРґР°Р»СЏРµРј РїСЂРѕРІРµСЂРєРё С‚РµР»РµС„РѕРЅ/Р°РґСЂРµСЃ, РµСЃР»Рё РѕРЅРё РїСѓСЃС‚С‹Рµ
             if (string.IsNullOrEmpty(Phone))
             {
                 ModelState.Remove("Phone");
@@ -130,7 +130,7 @@ namespace WebApplication1.Pages
                 ErrorLogger.LogError("UserProfileModel OnPostUpdateProfile", "ModelState is invalid.");
                 LoadUserProfile(userEmail);
                 LoadUserConfigurations(userEmail);
-                // --- Установка Base64 для аватара ---
+                // --- РЈСЃС‚Р°РЅРѕРІРєР° Base64 РґР»СЏ Р°РІР°С‚Р°СЂР° ---
                 if (UserProfile?.Avatar != null && UserProfile.Avatar.Length > 0)
                 {
                     AvatarMimeType = GetMimeType(UserProfile.Avatar);
@@ -143,21 +143,21 @@ namespace WebApplication1.Pages
 
             string result = accountService_.UpdateProfile(userEmail, FullName, Phone, Address);
 
-            if (result == "Профиль обновлён")
+            if (result == "РџСЂРѕС„РёР»СЊ РѕР±РЅРѕРІР»С‘РЅ")
             {
                 Message = result;
                 ErrorLogger.LogError("UserProfileModel OnPostUpdateProfile", "Profile updated successfully.");
-                // Перезагружаем данные после обновления
+                // РџРµСЂРµР·Р°РіСЂСѓР¶Р°РµРј РґР°РЅРЅС‹Рµ РїРѕСЃР»Рµ РѕР±РЅРѕРІР»РµРЅРёСЏ
                 LoadUserProfile(userEmail);
                 LoadUserConfigurations(userEmail);
-                // --- Установка Base64 для аватара ---
+                // --- РЈСЃС‚Р°РЅРѕРІРєР° Base64 РґР»СЏ Р°РІР°С‚Р°СЂР° ---
                 if (UserProfile?.Avatar != null && UserProfile.Avatar.Length > 0)
                 {
                     AvatarMimeType = GetMimeType(UserProfile.Avatar);
                     AvatarBase64 = Convert.ToBase64String(UserProfile.Avatar);
                 }
                 // -------------------------------------
-                return Page(); // Остаемся на странице, чтобы увидеть сообщение
+                return Page(); // РћСЃС‚Р°РµРјСЃСЏ РЅР° СЃС‚СЂР°РЅРёС†Рµ, С‡С‚РѕР±С‹ СѓРІРёРґРµС‚СЊ СЃРѕРѕР±С‰РµРЅРёРµ
             }
             else
             {
@@ -165,7 +165,7 @@ namespace WebApplication1.Pages
                 ModelState.AddModelError(string.Empty, result);
                 LoadUserProfile(userEmail);
                 LoadUserConfigurations(userEmail);
-                // --- Установка Base64 для аватара ---
+                // --- РЈСЃС‚Р°РЅРѕРІРєР° Base64 РґР»СЏ Р°РІР°С‚Р°СЂР° ---
                 if (UserProfile?.Avatar != null && UserProfile.Avatar.Length > 0)
                 {
                     AvatarMimeType = GetMimeType(UserProfile.Avatar);
@@ -177,7 +177,7 @@ namespace WebApplication1.Pages
             }
         }
 
-        // --- Новый обработчик для загрузки аватара ---
+        // --- РќРѕРІС‹Р№ РѕР±СЂР°Р±РѕС‚С‡РёРє РґР»СЏ Р·Р°РіСЂСѓР·РєРё Р°РІР°С‚Р°СЂР° ---
         public async Task<IActionResult> OnPostUploadAvatarAsync()
         {
             ErrorLogger.LogError("UserProfileModel OnPostUploadAvatarAsync", "Started");
@@ -196,10 +196,10 @@ namespace WebApplication1.Pages
 
             if (AvatarFile == null || AvatarFile.Length == 0)
             {
-                Message = "Файл аватара не выбран.";
+                Message = "Р¤Р°Р№Р» Р°РІР°С‚Р°СЂР° РЅРµ РІС‹Р±СЂР°РЅ.";
                 LoadUserProfile(userEmail);
                 LoadUserConfigurations(userEmail);
-                // --- Установка Base64 для аватара ---
+                // --- РЈСЃС‚Р°РЅРѕРІРєР° Base64 РґР»СЏ Р°РІР°С‚Р°СЂР° ---
                 if (UserProfile?.Avatar != null && UserProfile.Avatar.Length > 0)
                 {
                     AvatarBase64 = Convert.ToBase64String(UserProfile.Avatar);
@@ -208,15 +208,15 @@ namespace WebApplication1.Pages
                 return Page();
             }
 
-            // Проверка типа файла (опционально, но рекомендуется)
+            // РџСЂРѕРІРµСЂРєР° С‚РёРїР° С„Р°Р№Р»Р° (РѕРїС†РёРѕРЅР°Р»СЊРЅРѕ, РЅРѕ СЂРµРєРѕРјРµРЅРґСѓРµС‚СЃСЏ)
             var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif" };
             var fileExtension = Path.GetExtension(AvatarFile.FileName).ToLowerInvariant();
             if (!allowedExtensions.Contains(fileExtension))
             {
-                Message = "Недопустимый формат файла. Разрешены: JPG, JPEG, PNG, GIF.";
+                Message = "РќРµРґРѕРїСѓСЃС‚РёРјС‹Р№ С„РѕСЂРјР°С‚ С„Р°Р№Р»Р°. Р Р°Р·СЂРµС€РµРЅС‹: JPG, JPEG, PNG, GIF.";
                 LoadUserProfile(userEmail);
                 LoadUserConfigurations(userEmail);
-                // --- Установка Base64 для аватара ---
+                // --- РЈСЃС‚Р°РЅРѕРІРєР° Base64 РґР»СЏ Р°РІР°С‚Р°СЂР° ---
                 if (UserProfile?.Avatar != null && UserProfile.Avatar.Length > 0)
                 {
                     AvatarBase64 = Convert.ToBase64String(UserProfile.Avatar);
@@ -225,13 +225,13 @@ namespace WebApplication1.Pages
                 return Page();
             }
 
-            // Проверка размера файла (например, не более 5 МБ)
+            // РџСЂРѕРІРµСЂРєР° СЂР°Р·РјРµСЂР° С„Р°Р№Р»Р° (РЅР°РїСЂРёРјРµСЂ, РЅРµ Р±РѕР»РµРµ 5 РњР‘)
             if (AvatarFile.Length > 5 * 1024 * 1024)
             {
-                Message = "Файл слишком большой. Максимальный размер 5 МБ.";
+                Message = "Р¤Р°Р№Р» СЃР»РёС€РєРѕРј Р±РѕР»СЊС€РѕР№. РњР°РєСЃРёРјР°Р»СЊРЅС‹Р№ СЂР°Р·РјРµСЂ 5 РњР‘.";
                 LoadUserProfile(userEmail);
                 LoadUserConfigurations(userEmail);
-                // --- Установка Base64 для аватара ---
+                // --- РЈСЃС‚Р°РЅРѕРІРєР° Base64 РґР»СЏ Р°РІР°С‚Р°СЂР° ---
                 if (UserProfile?.Avatar != null && UserProfile.Avatar.Length > 0)
                 {
                     AvatarBase64 = Convert.ToBase64String(UserProfile.Avatar);
@@ -247,10 +247,10 @@ namespace WebApplication1.Pages
                 avatarBytes = memoryStream.ToArray();
             }
 
-            // Вызов сервиса для обновления аватара
+            // Р’С‹Р·РѕРІ СЃРµСЂРІРёСЃР° РґР»СЏ РѕР±РЅРѕРІР»РµРЅРёСЏ Р°РІР°С‚Р°СЂР°
             string result = accountService_.UpdateUserAvatar(userEmail, avatarBytes);
 
-            if (result == "Аватар обновлён")
+            if (result == "РђРІР°С‚Р°СЂ РѕР±РЅРѕРІР»С‘РЅ")
             {
                 Message = result;
                 ErrorLogger.LogError("UserProfileModel OnPostUploadAvatarAsync", "Avatar updated successfully.");
@@ -258,13 +258,13 @@ namespace WebApplication1.Pages
             else
             {
                 ErrorLogger.LogError("UserProfileModel OnPostUploadAvatarAsync", $"Avatar update failed: {result}");
-                Message = result; // Отображаем сообщение об ошибке от сервиса
+                Message = result; // РћС‚РѕР±СЂР°Р¶Р°РµРј СЃРѕРѕР±С‰РµРЅРёРµ РѕР± РѕС€РёР±РєРµ РѕС‚ СЃРµСЂРІРёСЃР°
             }
 
-            // Перезагружаем данные после обновления аватара
+            // РџРµСЂРµР·Р°РіСЂСѓР¶Р°РµРј РґР°РЅРЅС‹Рµ РїРѕСЃР»Рµ РѕР±РЅРѕРІР»РµРЅРёСЏ Р°РІР°С‚Р°СЂР°
             LoadUserProfile(userEmail);
             LoadUserConfigurations(userEmail);
-            // --- Установка Base64 для аватара ---
+            // --- РЈСЃС‚Р°РЅРѕРІРєР° Base64 РґР»СЏ Р°РІР°С‚Р°СЂР° ---
             if (UserProfile?.Avatar != null && UserProfile.Avatar.Length > 0)
             {
                 AvatarBase64 = Convert.ToBase64String(UserProfile.Avatar);
@@ -295,7 +295,7 @@ namespace WebApplication1.Pages
             PasswordMessage = string.Empty;
             Message = string.Empty;
 
-            // Удаляем поля профиля из ModelState при смене пароля
+            // РЈРґР°Р»СЏРµРј РїРѕР»СЏ РїСЂРѕС„РёР»СЏ РёР· ModelState РїСЂРё СЃРјРµРЅРµ РїР°СЂРѕР»СЏ
             ModelState.Remove(nameof(FullName));
             ModelState.Remove(nameof(Phone));
             ModelState.Remove(nameof(Address));
@@ -315,7 +315,7 @@ namespace WebApplication1.Pages
                 }
                 LoadUserProfile(userEmail);
                 LoadUserConfigurations(userEmail);
-                // --- Установка Base64 для аватара ---
+                // --- РЈСЃС‚Р°РЅРѕРІРєР° Base64 РґР»СЏ Р°РІР°С‚Р°СЂР° ---
                 if (UserProfile?.Avatar != null && UserProfile.Avatar.Length > 0)
                 {
                     AvatarMimeType = GetMimeType(UserProfile.Avatar);
@@ -330,7 +330,7 @@ namespace WebApplication1.Pages
             string result = accountService_.ChangePassword(userEmail, CurrentPassword, NewPassword, ConfirmPassword);
             ErrorLogger.LogError("UserProfileModel OnPostChangePassword", $"AccountService returned: '{result}'");
 
-            if (result == "Пароль обновлён")
+            if (result == "РџР°СЂРѕР»СЊ РѕР±РЅРѕРІР»С‘РЅ")
             {
                 PasswordMessage = result;
                 CurrentPassword = string.Empty;
@@ -346,7 +346,7 @@ namespace WebApplication1.Pages
 
             LoadUserProfile(userEmail);
             LoadUserConfigurations(userEmail);
-            // --- Установка Base64 для аватара ---
+            // --- РЈСЃС‚Р°РЅРѕРІРєР° Base64 РґР»СЏ Р°РІР°С‚Р°СЂР° ---
             if (UserProfile?.Avatar != null && UserProfile.Avatar.Length > 0)
             {
                 AvatarMimeType = GetMimeType(UserProfile.Avatar);
@@ -356,7 +356,7 @@ namespace WebApplication1.Pages
             return Page();
         }
 
-        // --- Новый обработчик для удаления конфигурации ---
+        // --- РќРѕРІС‹Р№ РѕР±СЂР°Р±РѕС‚С‡РёРє РґР»СЏ СѓРґР°Р»РµРЅРёСЏ РєРѕРЅС„РёРіСѓСЂР°С†РёРё ---
         public IActionResult OnPostDeleteConfiguration(int configId)
         {
             ErrorLogger.LogError("UserProfileModel OnPostDeleteConfiguration", $"Started for configId: {configId}");
@@ -376,10 +376,10 @@ namespace WebApplication1.Pages
             if (configId <= 0)
             {
                 ErrorLogger.LogError("UserProfileModel OnPostDeleteConfiguration", "Invalid configId provided.");
-                Message = "Неверный идентификатор конфигурации.";
+                Message = "РќРµРІРµСЂРЅС‹Р№ РёРґРµРЅС‚РёС„РёРєР°С‚РѕСЂ РєРѕРЅС„РёРіСѓСЂР°С†РёРё.";
                 LoadUserProfile(userEmail);
                 LoadUserConfigurations(userEmail);
-                // --- Установка Base64 для аватара ---
+                // --- РЈСЃС‚Р°РЅРѕРІРєР° Base64 РґР»СЏ Р°РІР°С‚Р°СЂР° ---
                 if (UserProfile?.Avatar != null && UserProfile.Avatar.Length > 0)
                 {
                     AvatarMimeType = GetMimeType(UserProfile.Avatar);
@@ -393,26 +393,26 @@ namespace WebApplication1.Pages
 
             if (string.IsNullOrEmpty(result))
             {
-                Message = "Конфигурация удалена.";
+                Message = "РљРѕРЅС„РёРіСѓСЂР°С†РёСЏ СѓРґР°Р»РµРЅР°.";
                 ErrorLogger.LogError("UserProfileModel OnPostDeleteConfiguration", $"Configuration {configId} deleted successfully.");
             }
             else
             {
                 ErrorLogger.LogError("UserProfileModel OnPostDeleteConfiguration", $"Failed to delete configuration {configId}: {result}");
-                Message = result; // Отображаем сообщение об ошибке от сервиса
+                Message = result; // РћС‚РѕР±СЂР°Р¶Р°РµРј СЃРѕРѕР±С‰РµРЅРёРµ РѕР± РѕС€РёР±РєРµ РѕС‚ СЃРµСЂРІРёСЃР°
             }
 
-            // Перезагружаем данные после удаления
+            // РџРµСЂРµР·Р°РіСЂСѓР¶Р°РµРј РґР°РЅРЅС‹Рµ РїРѕСЃР»Рµ СѓРґР°Р»РµРЅРёСЏ
             LoadUserProfile(userEmail);
             LoadUserConfigurations(userEmail);
-            // --- Установка Base64 для аватара ---
+            // --- РЈСЃС‚Р°РЅРѕРІРєР° Base64 РґР»СЏ Р°РІР°С‚Р°СЂР° ---
             if (UserProfile?.Avatar != null && UserProfile.Avatar.Length > 0)
             {
                 AvatarMimeType = GetMimeType(UserProfile.Avatar);
                 AvatarBase64 = Convert.ToBase64String(UserProfile.Avatar);
             }
             // -------------------------------------
-            return Page(); // Возвращаемся на ту же страницу, чтобы увидеть обновлённый список и сообщение
+            return Page(); // Р’РѕР·РІСЂР°С‰Р°РµРјСЃСЏ РЅР° С‚Сѓ Р¶Рµ СЃС‚СЂР°РЅРёС†Сѓ, С‡С‚РѕР±С‹ СѓРІРёРґРµС‚СЊ РѕР±РЅРѕРІР»С‘РЅРЅС‹Р№ СЃРїРёСЃРѕРє Рё СЃРѕРѕР±С‰РµРЅРёРµ
         }
         // -------------------------------------------
 
@@ -452,20 +452,20 @@ namespace WebApplication1.Pages
             catch (Exception ex)
             {
                 ErrorLogger.LogError("UserProfileModel LoadUserConfigurations", ex.Message);
-                UserConfigurations = new List<ConfigurationDto>(); // В случае ошибки возвращаем пустой список
+                UserConfigurations = new List<ConfigurationDto>(); // Р’ СЃР»СѓС‡Р°Рµ РѕС€РёР±РєРё РІРѕР·РІСЂР°С‰Р°РµРј РїСѓСЃС‚РѕР№ СЃРїРёСЃРѕРє
             }
         }
 
-        // Метод для определения MIME типа по байтам изображения
+        // РњРµС‚РѕРґ РґР»СЏ РѕРїСЂРµРґРµР»РµРЅРёСЏ MIME С‚РёРїР° РїРѕ Р±Р°Р№С‚Р°Рј РёР·РѕР±СЂР°Р¶РµРЅРёСЏ
         private string GetMimeType(byte[] imageBytes)
         {
-            if (imageBytes.Length < 4) return "image/png"; // По умолчанию
+            if (imageBytes.Length < 4) return "image/png"; // РџРѕ СѓРјРѕР»С‡Р°РЅРёСЋ
 
             if (imageBytes[0] == 0xFF && imageBytes[1] == 0xD8) return "image/jpeg";
             if (imageBytes[0] == 0x89 && imageBytes[1] == 0x50 && imageBytes[2] == 0x4E && imageBytes[3] == 0x47) return "image/png";
             if (imageBytes[0] == 0x47 && imageBytes[1] == 0x49 && imageBytes[2] == 0x46) return "image/gif";
 
-            return "image/png"; // По умолчанию
+            return "image/png"; // РџРѕ СѓРјРѕР»С‡Р°РЅРёСЋ
         }
     }
 }

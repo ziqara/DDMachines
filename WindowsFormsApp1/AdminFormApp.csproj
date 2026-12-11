@@ -347,9 +347,8 @@
     <EmbeddedResource Include="ComponentsForms\MotherboardForms\MotherboardForm.resx">
       <DependentUpon>MotherboardForm.cs</DependentUpon>
     </EmbeddedResource>
-    <Compile Include="SupplierForm.resx">
-      <SubType>Form</SubType>
-      <Generator>ResXFileCodeGenerator</Generator>
+    <Compile Include="SupplierForms\AddSupplierForm.Designer.cs">
+      <DependentUpon>AddSupplierForm.cs</DependentUpon>
     </Compile>
     <EmbeddedResource Include="ComponentsForms\PsuForms\AddPsuForm.resx">
       <DependentUpon>AddPsuForm.cs</DependentUpon>
@@ -399,6 +398,24 @@
     <EmbeddedResource Include="SupplierForms\SupplierForm.resx">
       <DependentUpon>SupplierForm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="SupplierForms\AddSupplierForm.resx">
+      <DependentUpon>AddSupplierForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ComponentsForms\CoolingForms\CoolingForm.resx">
+      <DependentUpon>CoolingForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ComponentsForms\GpuForms\GpuForm.resx">
+      <DependentUpon>GpuForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ComponentsForms\PsuForms\PsuForm.resx">
+      <DependentUpon>PsuForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ComponentsForms\RamForms\RamForm.resx">
+      <DependentUpon>RamForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ComponentsForms\StorageForms\StorageForm.resx">
+      <DependentUpon>StorageForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -438,6 +455,13 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+    <None Include="..\Resources\config.ini">
+      <Link>config.ini</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <Content Include="Resources\image.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\DDMLib\DDMLib.csproj">

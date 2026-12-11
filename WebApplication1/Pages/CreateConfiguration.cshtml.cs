@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+п»їusing Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using DDMLib;
 using DDMLib.Component;
@@ -48,7 +48,7 @@ namespace WebApplication1.Pages
 
         public IActionResult OnGet()
         {
-            // Проверяем авторизацию
+            // РџСЂРѕРІРµСЂСЏРµРј Р°РІС‚РѕСЂРёР·Р°С†РёСЋ
             if (!_sessionManager.IsUserAuthenticated())
             {
                 return RedirectToPage("/Login");
@@ -59,71 +59,71 @@ namespace WebApplication1.Pages
 
         public IActionResult OnPost()
         {
-            // Проверяем авторизацию
+            // РџСЂРѕРІРµСЂСЏРµРј Р°РІС‚РѕСЂРёР·Р°С†РёСЋ
             if (!_sessionManager.IsUserAuthenticated())
             {
                 return RedirectToPage("/Login");
             }
 
-            // Валидация
+            // Р’Р°Р»РёРґР°С†РёСЏ
             if (string.IsNullOrWhiteSpace(ConfigName))
             {
-                ErrorMessage = "Введите название конфигурации";
+                ErrorMessage = "Р’РІРµРґРёС‚Рµ РЅР°Р·РІР°РЅРёРµ РєРѕРЅС„РёРіСѓСЂР°С†РёРё";
                 return Page();
             }
 
             if (string.IsNullOrWhiteSpace(TargetUse))
             {
-                ErrorMessage = "Выберите цель использования";
+                ErrorMessage = "Р’С‹Р±РµСЂРёС‚Рµ С†РµР»СЊ РёСЃРїРѕР»СЊР·РѕРІР°РЅРёСЏ";
                 return Page();
             }
 
             if (string.IsNullOrWhiteSpace(ComponentIds))
             {
-                ErrorMessage = "Выберите хотя бы один компонент";
+                ErrorMessage = "Р’С‹Р±РµСЂРёС‚Рµ С…РѕС‚СЏ Р±С‹ РѕРґРёРЅ РєРѕРјРїРѕРЅРµРЅС‚";
                 return Page();
             }
 
             try
             {
-                // Получаем email текущего пользователя через существующий метод
+                // РџРѕР»СѓС‡Р°РµРј email С‚РµРєСѓС‰РµРіРѕ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ С‡РµСЂРµР· СЃСѓС‰РµСЃС‚РІСѓСЋС‰РёР№ РјРµС‚РѕРґ
                 string userEmail = _sessionManager.GetUserEmailFromSession();
 
                 if (string.IsNullOrEmpty(userEmail))
                 {
-                    ErrorMessage = "Не удалось определить пользователя";
+                    ErrorMessage = "РќРµ СѓРґР°Р»РѕСЃСЊ РѕРїСЂРµРґРµР»РёС‚СЊ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ";
                     return Page();
                 }
 
-                // Парсим ID компонентов
+                // РџР°СЂСЃРёРј ID РєРѕРјРїРѕРЅРµРЅС‚РѕРІ
                 var componentIdList = ComponentIds.Split(',', StringSplitOptions.RemoveEmptyEntries)
                     .Select(id => int.Parse(id)).ToList();
 
-                // Проверка статуса validated - должны быть выбраны все компоненты
+                // РџСЂРѕРІРµСЂРєР° СЃС‚Р°С‚СѓСЃР° validated - РґРѕР»Р¶РЅС‹ Р±С‹С‚СЊ РІС‹Р±СЂР°РЅС‹ РІСЃРµ РєРѕРјРїРѕРЅРµРЅС‚С‹
                 bool allComponentsSelected = AreAllComponentsSelected(componentIdList);
 
-                // Логируем для отладки
-                Console.WriteLine($"Статус из формы: {Status}");
-                Console.WriteLine($"Все компоненты выбраны: {allComponentsSelected}");
+                // Р›РѕРіРёСЂСѓРµРј РґР»СЏ РѕС‚Р»Р°РґРєРё
+                Console.WriteLine($"РЎС‚Р°С‚СѓСЃ РёР· С„РѕСЂРјС‹: {Status}");
+                Console.WriteLine($"Р’СЃРµ РєРѕРјРїРѕРЅРµРЅС‚С‹ РІС‹Р±СЂР°РЅС‹: {allComponentsSelected}");
 
-                // Если статус validated, но не все компоненты выбраны - ошибка
+                // Р•СЃР»Рё СЃС‚Р°С‚СѓСЃ validated, РЅРѕ РЅРµ РІСЃРµ РєРѕРјРїРѕРЅРµРЅС‚С‹ РІС‹Р±СЂР°РЅС‹ - РѕС€РёР±РєР°
                 if (Status == "validated" && !allComponentsSelected)
                 {
-                    ErrorMessage = "Для сохранения как готовой сборки необходимо выбрать все компоненты";
+                    ErrorMessage = "Р”Р»СЏ СЃРѕС…СЂР°РЅРµРЅРёСЏ РєР°Рє РіРѕС‚РѕРІРѕР№ СЃР±РѕСЂРєРё РЅРµРѕР±С…РѕРґРёРјРѕ РІС‹Р±СЂР°С‚СЊ РІСЃРµ РєРѕРјРїРѕРЅРµРЅС‚С‹";
                     return Page();
                 }
 
-                // Вычисляем общую стоимость
+                // Р’С‹С‡РёСЃР»СЏРµРј РѕР±С‰СѓСЋ СЃС‚РѕРёРјРѕСЃС‚СЊ
                 decimal totalPrice = CalculateTotalPrice(componentIdList);
 
-                // Создаем объект конфигурации
+                // РЎРѕР·РґР°РµРј РѕР±СЉРµРєС‚ РєРѕРЅС„РёРіСѓСЂР°С†РёРё
                 var configuration = new DDMLib.Configuration.Configuration
                 {
                     ConfigName = ConfigName,
                     Description = Description ?? "",
                     TotalPrice = totalPrice,
                     TargetUse = TargetUse,
-                    Status = Status, // Здесь Status приходит из формы
+                    Status = Status, // Р—РґРµСЃСЊ Status РїСЂРёС…РѕРґРёС‚ РёР· С„РѕСЂРјС‹
                     IsPreset = false,
                     CreatedDate = DateTime.Now,
                     UserEmail = userEmail,
@@ -131,20 +131,20 @@ namespace WebApplication1.Pages
                     OtherOptions = ""
                 };
 
-                Console.WriteLine($"Сохраняем конфигурацию со статусом: {configuration.Status}");
+                Console.WriteLine($"РЎРѕС…СЂР°РЅСЏРµРј РєРѕРЅС„РёРіСѓСЂР°С†РёСЋ СЃРѕ СЃС‚Р°С‚СѓСЃРѕРј: {configuration.Status}");
 
-                // Сохраняем конфигурацию через сервис
+                // РЎРѕС…СЂР°РЅСЏРµРј РєРѕРЅС„РёРіСѓСЂР°С†РёСЋ С‡РµСЂРµР· СЃРµСЂРІРёСЃ
                 int configId = _configurationService.CreateConfiguration(configuration, componentIdList);
 
                 if (configId > 0)
                 {
-                    SuccessMessage = "Конфигурация успешно сохранена!";
+                    SuccessMessage = "РљРѕРЅС„РёРіСѓСЂР°С†РёСЏ СѓСЃРїРµС€РЅРѕ СЃРѕС…СЂР°РЅРµРЅР°!";
                     TempData["ClearLocalStorage"] = true;
                     return Page();
                 }
                 else
                 {
-                    ErrorMessage = "Ошибка при сохранении конфигурации";
+                    ErrorMessage = "РћС€РёР±РєР° РїСЂРё СЃРѕС…СЂР°РЅРµРЅРёРё РєРѕРЅС„РёРіСѓСЂР°С†РёРё";
                     return Page();
                 }
             }
@@ -155,17 +155,17 @@ namespace WebApplication1.Pages
             }
             catch (Exception ex)
             {
-                ErrorMessage = $"Ошибка при сохранении: {ex.Message}";
+                ErrorMessage = $"РћС€РёР±РєР° РїСЂРё СЃРѕС…СЂР°РЅРµРЅРёРё: {ex.Message}";
                 return Page();
             }
         }
 
         private bool AreAllComponentsSelected(List<int> componentIds)
         {
-            // Список обязательных типов компонентов
+            // РЎРїРёСЃРѕРє РѕР±СЏР·Р°С‚РµР»СЊРЅС‹С… С‚РёРїРѕРІ РєРѕРјРїРѕРЅРµРЅС‚РѕРІ
             var requiredTypes = new[] { "cpu", "motherboard", "ram", "gpu", "storage", "psu", "case", "cooling" };
 
-            // Получаем типы выбранных компонентов
+            // РџРѕР»СѓС‡Р°РµРј С‚РёРїС‹ РІС‹Р±СЂР°РЅРЅС‹С… РєРѕРјРїРѕРЅРµРЅС‚РѕРІ
             var selectedTypes = new HashSet<string>();
 
             foreach (var id in componentIds)
@@ -177,7 +177,7 @@ namespace WebApplication1.Pages
                 }
             }
 
-            // Проверяем, что все обязательные типы присутствуют
+            // РџСЂРѕРІРµСЂСЏРµРј, С‡С‚Рѕ РІСЃРµ РѕР±СЏР·Р°С‚РµР»СЊРЅС‹Рµ С‚РёРїС‹ РїСЂРёСЃСѓС‚СЃС‚РІСѓСЋС‚
             return requiredTypes.All(type => selectedTypes.Contains(type));
         }
 

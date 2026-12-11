@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+п»їusing Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using DDMLib;
 using DDMLib.Component;
@@ -53,7 +53,7 @@ namespace WebApplication1.Pages
 
         public List<int> ComponentIdList { get; set; } = new List<int>();
 
-        // Для передачи в JavaScript - используем Dictionary для надежности
+        // Р”Р»СЏ РїРµСЂРµРґР°С‡Рё РІ JavaScript - РёСЃРїРѕР»СЊР·СѓРµРј Dictionary РґР»СЏ РЅР°РґРµР¶РЅРѕСЃС‚Рё
         public List<ComponentData> Components { get; set; } = new List<ComponentData>();
 
         public string? ErrorMessage { get; set; }
@@ -71,17 +71,17 @@ namespace WebApplication1.Pages
             var configDto = _configurationService.GetConfigurationById(id);
             if (configDto?.Configuration == null)
             {
-                ErrorMessage = "Конфигурация не найдена";
+                ErrorMessage = "РљРѕРЅС„РёРіСѓСЂР°С†РёСЏ РЅРµ РЅР°Р№РґРµРЅР°";
                 return RedirectToPage("/UserProfile");
             }
 
             if (configDto.Configuration.UserEmail != userEmail)
             {
-                ErrorMessage = "Доступ запрещен";
+                ErrorMessage = "Р”РѕСЃС‚СѓРї Р·Р°РїСЂРµС‰РµРЅ";
                 return RedirectToPage("/UserProfile");
             }
 
-            // Заполняем поля формы
+            // Р—Р°РїРѕР»РЅСЏРµРј РїРѕР»СЏ С„РѕСЂРјС‹
             ConfigId = configDto.Configuration.ConfigId;
             ConfigName = configDto.Configuration.ConfigName;
             TargetUse = configDto.Configuration.TargetUse;
@@ -93,7 +93,7 @@ namespace WebApplication1.Pages
             ComponentIdList = configDto.Components?.Select(c => c.ComponentId).ToList() ?? new List<int>();
             ComponentIds = string.Join(",", ComponentIdList);
 
-            // Загружаем спецификации для каждого компонента
+            // Р—Р°РіСЂСѓР¶Р°РµРј СЃРїРµС†РёС„РёРєР°С†РёРё РґР»СЏ РєР°Р¶РґРѕРіРѕ РєРѕРјРїРѕРЅРµРЅС‚Р°
             if (configDto.Components != null)
             {
                 foreach (var comp in configDto.Components)
@@ -220,19 +220,19 @@ namespace WebApplication1.Pages
 
             if (string.IsNullOrWhiteSpace(ConfigName))
             {
-                ErrorMessage = "Введите название конфигурации";
+                ErrorMessage = "Р’РІРµРґРёС‚Рµ РЅР°Р·РІР°РЅРёРµ РєРѕРЅС„РёРіСѓСЂР°С†РёРё";
                 return Page();
             }
 
             if (string.IsNullOrWhiteSpace(TargetUse))
             {
-                ErrorMessage = "Выберите цель использования";
+                ErrorMessage = "Р’С‹Р±РµСЂРёС‚Рµ С†РµР»СЊ РёСЃРїРѕР»СЊР·РѕРІР°РЅРёСЏ";
                 return Page();
             }
 
             if (string.IsNullOrWhiteSpace(ComponentIds))
             {
-                ErrorMessage = "Выберите хотя бы один компонент";
+                ErrorMessage = "Р’С‹Р±РµСЂРёС‚Рµ С…РѕС‚СЏ Р±С‹ РѕРґРёРЅ РєРѕРјРїРѕРЅРµРЅС‚";
                 return Page();
             }
 
@@ -243,7 +243,7 @@ namespace WebApplication1.Pages
 
                 if (Status == "validated" && !AreAllComponentsSelected(componentIdList))
                 {
-                    ErrorMessage = "Для сохранения как готовой сборки необходимо выбрать все компоненты";
+                    ErrorMessage = "Р”Р»СЏ СЃРѕС…СЂР°РЅРµРЅРёСЏ РєР°Рє РіРѕС‚РѕРІРѕР№ СЃР±РѕСЂРєРё РЅРµРѕР±С…РѕРґРёРјРѕ РІС‹Р±СЂР°С‚СЊ РІСЃРµ РєРѕРјРїРѕРЅРµРЅС‚С‹";
                     return Page();
                 }
 
@@ -267,19 +267,19 @@ namespace WebApplication1.Pages
 
                 if (updated)
                 {
-                    SuccessMessage = "Конфигурация успешно обновлена!";
+                    SuccessMessage = "РљРѕРЅС„РёРіСѓСЂР°С†РёСЏ СѓСЃРїРµС€РЅРѕ РѕР±РЅРѕРІР»РµРЅР°!";
                     TempData["ClearLocalStorage"] = true;
                     return RedirectToPage("/UserProfile");
                 }
                 else
                 {
-                    ErrorMessage = "Ошибка при обновлении конфигурации";
+                    ErrorMessage = "РћС€РёР±РєР° РїСЂРё РѕР±РЅРѕРІР»РµРЅРёРё РєРѕРЅС„РёРіСѓСЂР°С†РёРё";
                     return Page();
                 }
             }
             catch (Exception ex)
             {
-                ErrorMessage = $"Ошибка: {ex.Message}";
+                ErrorMessage = $"РћС€РёР±РєР°: {ex.Message}";
                 return Page();
             }
         }

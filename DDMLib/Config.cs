@@ -9,23 +9,43 @@ namespace DDMLib
 {
     public static class Config
     {
-        private static readonly string IniFilePath = "config.ini";
+        private const string IniFileName = "config.ini";
 
         public static string ConnectionString { get; private set; }
 
+        // Сначала ищем config.ini в рабочей папке (сайт запускается из папки проекта),
+        // затем рядом с exe (админка запускается из bin\Debug)
+        private static string FindIniFile()
+        {
+            string[] candidates =
+            {
+                Path.GetFullPath(IniFileName),
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, IniFileName)
+            };
+
+            foreach (string path in candidates)
+            {
+                if (File.Exists(path))
+                    return path;
+            }
+
+            return null;
+        }
+
         public static void InitializeConfiguration()
         {
-            if (!File.Exists(IniFilePath))
+            string iniFilePath = FindIniFile();
+            if (iniFilePath == null)
             {
                 throw new FileNotFoundException(
-                    $"Конфигурационный файл {IniFilePath} не найден. " +
+                    $"Конфигурационный файл {IniFileName} не найден. " +
                     "Создайте файл config.ini с необходимыми настройками.");
             }
 
             try
             {
                 var parser = new FileIniDataParser();
-                var iniData = parser.ReadFile(IniFilePath);
+                var iniData = parser.ReadFile(iniFilePath);
 
                 ConnectionString = iniData["Database"]?["ConnectionString"]?.Trim();
 

@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+п»їusing Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using DDMLib.Configuration;
 using DDMLib;
@@ -43,27 +43,27 @@ namespace WebApplication1.Pages
 
         private void LoadConfigurations()
         {
-            // Загружаем все предустановки (isPreset = 1)
+            // Р—Р°РіСЂСѓР¶Р°РµРј РІСЃРµ РїСЂРµРґСѓСЃС‚Р°РЅРѕРІРєРё (isPreset = 1)
             AllConfigurations = _configurationService.GetPresetConfigurations();
 
-            // Получаем уникальные значения targetUse
+            // РџРѕР»СѓС‡Р°РµРј СѓРЅРёРєР°Р»СЊРЅС‹Рµ Р·РЅР°С‡РµРЅРёСЏ targetUse
             AvailableTargetUses = AllConfigurations
                 .Select(c => c.Configuration.TargetUse)
                 .Distinct()
                 .OrderBy(t => t)
                 .ToList();
 
-            // Фильтруем по targetUse, если указан
+            // Р¤РёР»СЊС‚СЂСѓРµРј РїРѕ targetUse, РµСЃР»Рё СѓРєР°Р·Р°РЅ
             var filtered = AllConfigurations.AsEnumerable();
             if (!string.IsNullOrEmpty(FilterTargetUse))
             {
                 filtered = filtered.Where(c => c.Configuration.TargetUse == FilterTargetUse);
             }
 
-            // Сортируем по цене
+            // РЎРѕСЂС‚РёСЂСѓРµРј РїРѕ С†РµРЅРµ
             filtered = filtered.OrderBy(c => c.Configuration.TotalPrice);
 
-            // Берем первые ShowCount (если ShowCount очень большой, берем все)
+            // Р‘РµСЂРµРј РїРµСЂРІС‹Рµ ShowCount (РµСЃР»Рё ShowCount РѕС‡РµРЅСЊ Р±РѕР»СЊС€РѕР№, Р±РµСЂРµРј РІСЃРµ)
             DisplayedConfigurations = filtered.Take(ShowCount).ToList();
         }
     }

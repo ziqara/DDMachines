@@ -17,21 +17,15 @@ namespace WindowsFormsApp1
         {
             InitializeComponent();
 
-            // Поднимаемся из bin\Debug\netX.X в папку WindowsFormsApp1 
-            // и заходим в вашу папку Resourses (через 's')
-            // Убираем одну пару точек, чтобы остаться внутри папки WindowsFormsApp1
-            string imagePath = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\Resourses\image.png"));
+            // Логотип копируется в bin при сборке (см. AdminFormApp.csproj).
+            // Если его нет, форма входа просто открывается без картинки.
+            string imagePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "image.png");
 
             if (File.Exists(imagePath))
             {
                 logobox.SizeMode = PictureBoxSizeMode.Zoom;
                 logobox.Image = Image.FromFile(imagePath);
             }
-            else
-            {
-                MessageBox.Show($"Опять не совпал путь. Программа искала файл тут:\n{imagePath}\n\nПроверьте, совпадает ли регистр букв и расширение (.png)!");
-            }
-
         }
 
         private void LoginButton_Click(object sender, EventArgs e)
